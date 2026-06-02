@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RANA ELECTRIC</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* 🚫 NO SCROLL */
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+    }
+
+    /* ENTRY */
+    #entry {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: url("https://images.unsplash.com/photo-1581091870622-1e7f0b7c3f5c?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .enter-btn {
+      padding: 12px 25px;
+      background: #00e5ff;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+    }
+
+    /* APP */
+    #app {
+      display: none;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #111827;
+      padding: 10px;
+      text-align: center;
+      position: relative;
+      font-weight: bold;
+    }
+
+    .more {
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      background: #374151;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    /* CONTENT AREA */
+    .content {
+      flex: 1;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 3px 0;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .btn { background: #22c55e; color: white; }
+
+    .item {
+      background: #1f2937;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    /* MATERIAL BUTTON */
+    .mat-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 14px;
+      background: #3b82f6;
+      color: white;
+    }
+
+    /* CALCULATOR BOTTOM FIX */
+    .calc-box {
+      background: #1f2937;
+      padding: 8px;
+      height: 42%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .screen {
+      background: black;
+      padding: 10px;
+      font-size: 20px;
+      border-radius: 6px;
+      text-align: right;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .grid button {
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+
+    .add { background: #22c55e; color: white; }
+    .sub { background: #ef4444; color: white; }
+    .mul { background: #facc15; color: black; }
+    .div { background: #3b82f6; color: white; }
+
+    /* MATERIAL PAGE */
+    #materialPage {
+      display: none;
+      padding: 10px;
+    }
+
+    .backBtn {
+      background: #374151;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ENTRY -->
+<div id="entry">
+  <div>
+    <h2 style="color:#00e5ff">RANA ELECTRIC</h2>
+    <button class="enter-btn" onclick="openApp()">ENTER</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <header>
+    RANA ELECTRIC
+    <button class="more" onclick="openMore()">MORE</button>
+  </header>
+
+  <div class="content">
+
+    <!-- LABOR -->
+    <h4>👷 Labor</h4>
+    <input id="lname" placeholder="Name">
+    <input id="lamount" placeholder="Amount">
+    <button class="btn" onclick="addLabor()">ADD</button>
+    <div id="laborList"></div>
+
+    <!-- MATERIAL BUTTON -->
+    <button class="mat-btn" onclick="openMaterial()">🧰 Open Materials</button>
+
+    <!-- CALCULATOR (BOTTOM FIXED STYLE) -->
+    <div class="calc-box">
+
+      <div class="screen" id="screen">0</div>
+
+      <div class="grid">
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button class="div" onclick="press('/')">÷</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button class="mul" onclick="press('*')">×</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button class="sub" onclick="press('-')">−</button>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="clearS()">C</button>
+        <button onclick="calc()">=</button>
+        <button class="add" onclick="press('+')">+</button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- MATERIAL PAGE -->
+<div id="materialPage">
+  <button class="backBtn" onclick="closeMaterial()">⬅ Back</button>
+  <h3>Materials</h3>
+
+  <input id="mname" placeholder="Name">
+  <input id="msize" placeholder="Size">
+  <input id="mqty" placeholder="Qty">
+  <button class="btn" onclick="addMaterial()">ADD</button>
+
+  <div id="materialList"></div>
+</div>
+
+<script>
+
+  function openApp(){
+    document.getElementById("entry").style.display="none";
+    document.getElementById("app").style.display="block";
+    loadData();
+  }
+
+  let labor = JSON.parse(localStorage.getItem("labor")||"[]");
+  let materials = JSON.parse(localStorage.getItem("materials")||"[]");
+
+  function save(){
+    localStorage.setItem("labor",JSON.stringify(labor));
+    localStorage.setItem("materials",JSON.stringify(materials));
+  }
+
+  /* LABOR */
+  function addLabor(){
+    let n=document.getElementById("lname").value;
+    let a=document.getElementById("lamount").value;
+    if(!n||!a)return;
+    labor.push({n,a});
+    save();
+    renderL();
+  }
+
+  function renderL(){
+    let box=document.getElementById("laborList");
+    box.innerHTML="";
+    labor.forEach(l=>{
+      box.innerHTML+=`<div class="item">${l.n} - ${l.a}</div>`;
+    });
+  }
+
+  /* MATERIAL */
+  function addMaterial(){
+    let n=document.getElementById("mname").value;
+    let s=document.getElementById("msize").value;
+    let q=document.getElementById("mqty").value;
+    if(!n||!s||!q)return;
+    materials.push({n,s,q});
+    save();
+    renderM();
+  }
+
+  function renderM(){
+    let box=document.getElementById("materialList");
+    box.innerHTML="";
+    materials.forEach(m=>{
+      box.innerHTML+=`<div class="item">${m.n} | ${m.s} | ${m.q}</div>`;
+    });
+  }
+
+  function openMaterial(){
+    document.getElementById("app").style.display="none";
+    document.getElementById("materialPage").style.display="block";
+    renderM();
+  }
+
+  function closeMaterial(){
+    document.getElementById("materialPage").style.display="none";
+    document.getElementById("app").style.display="block";
+  }
+
+  function loadData(){
+    renderL();
+  }
+
+  /* CALC */
+  let exp="";
+  function press(v){
+    exp+=v;
+    document.getElementById("screen").innerText=exp;
+  }
+
+  function clearS(){
+    exp="";
+    document.getElementById("screen").innerText="0";
+  }
+
+  function calc(){
+    try{
+      exp=eval(exp).toString();
+      document.getElementById("screen").innerText=exp;
+    }catch{
+      exp="";
+    }
+  }
+
+</script>
+
+</body>
+</html>
